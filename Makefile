@@ -1,4 +1,5 @@
 .PHONY: install check typecheck lint guard format format-check test browser build images images-check preview preview-wsl clean help
+.DEFAULT_GOAL := help
 
 PORT ?= 8000
 # Preview builds include draft pieces; DRAFTS=false previews the published shape.
