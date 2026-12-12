@@ -70,17 +70,22 @@ function checkFileLength(file: string, text: string): Violation[] {
 function checkTree(sourceFile: ts.SourceFile, file: string): Violation[] {
 	const ctx: CheckContext = { sourceFile, file, out: [] };
 	let classes = 0;
-	const find = (node: ts.Node): void => {
+	const countClasses = (node: ts.Node): void => {
 		if (ts.isClassDeclaration(node) || ts.isClassExpression(node)) {
 			classes += 1;
 		}
+		ts.forEachChild(node, countClasses);
+	};
+	// The function visitor handles nested functions with their enclosing scope.
+	const checkFunctions = (node: ts.Node): void => {
 		if (ts.isFunctionLike(node)) {
 			visitFunction(node, new Set(), ctx);
 			return;
 		}
-		ts.forEachChild(node, find);
+		ts.forEachChild(node, checkFunctions);
 	};
-	ts.forEachChild(sourceFile, find);
+	ts.forEachChild(sourceFile, countClasses);
+	ts.forEachChild(sourceFile, checkFunctions);
 	if (classes > MAX_CLASSES_PER_FILE) {
 		ctx.out.push({
 			file,
