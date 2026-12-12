@@ -27,11 +27,21 @@ Custom static site built with TypeScript and Markdown.
 | `make preview-wsl` | Build with drafts and serve on WSL interfaces |
 | `make check`   | Run the full quality gate |
 
+Run `make install` in each new worktree before running checks. It installs the
+dependencies from that worktree's lockfile; another checkout's `node_modules`
+may not match it.
+
 > [!NOTE]
 > Requires Node 24 (see `.nvmrc`). `make install` installs the Playwright Chromium browser required by `make check`. `npm ci` sets `core.hooksPath`: commits get a fast format, lint, and guard check, and pushes add the type and image checks. `package.json#allowScripts` approves only the esbuild postinstall, which installs its platform binary. The approval names an exact version, so npm 11 warns again after each esbuild bump; review the script, then run `npm install-scripts approve esbuild`.
 > `make preview` serves `dist/` at `http://localhost:8000` (`PORT=8001` to override).
 > Preview builds include `draft: true` pieces, marked with a Draft badge; `DRAFTS=false` previews exactly what deploys. `make build` and CI never include drafts.
 > Under WSL2, use `make preview-wsl`; it refreshes the Windows port forwarding and firewall rule, prompting for administrator access when needed.
+
+The build generates responsive image variants in `dist/`, alongside the copied
+source assets. Article HTML can refer to those variants, so `static/` alone is
+not a complete preview. For an isolated static mock, retain the generated assets
+from `dist/` and serve them at the URL paths used by the HTML, including any
+`BASE_PATH` prefix.
 
 ## Stack
 
