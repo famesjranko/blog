@@ -29,10 +29,10 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.9",
-		"@playwright/test": "1.65.1",
+		"@biomejs/biome": "^2.6.10",
+		"@playwright/test": "1.65.2",
 		"@types/markdown-it": "^14.1.2",
-		"@types/node": "^22.0.0",
+		"@types/node": "^22.20.7",
 		"sharp": "^0.35.6",
 		"tsx": "^4.23.15",
 		"typescript": "^5.9.0",
