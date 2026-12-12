@@ -6,6 +6,11 @@ updates:
       interval: weekly
     commit-message:
       prefix: build
+    # Keep Node types compatible with the declared Node 22 support.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
     groups:
       npm:
         patterns:
