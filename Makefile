@@ -13,10 +13,12 @@ install: ## Install dependencies and the repo git hooks (npm prepare sets core.h
 	npx playwright install chromium
 
 check: ## Canonical gate (same as CI): format-check + lint + guard + typecheck + test + images-check + build + browser
-	$(MAKE) --no-print-directory format-check
-	$(MAKE) --no-print-directory lint
-	$(MAKE) --no-print-directory guard
-	$(MAKE) --no-print-directory typecheck
+	@status=0; \
+		$(MAKE) --no-print-directory format-check || status=1; \
+		$(MAKE) --no-print-directory lint || status=1; \
+		$(MAKE) --no-print-directory guard || status=1; \
+		$(MAKE) --no-print-directory typecheck || status=1; \
+		exit $$status
 	$(MAKE) --no-print-directory test
 	$(MAKE) --no-print-directory images-check
 	$(MAKE) --no-print-directory build
