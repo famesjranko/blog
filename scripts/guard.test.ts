@@ -104,6 +104,12 @@ const budgetFixtures: Fixture[] = [
 		content: "export class A {}\nexport const B = class {};\n",
 		violation: { line: 1, message: "file defines 2 classes (max 1)" },
 	},
+	{ path: "src/class_nested_1.ts", content: inFunction("class A {}") },
+	{
+		path: "src/class_nested_2.ts",
+		content: inFunction("class A {}", "const makeB = () => class {};"),
+		violation: { line: 1, message: "file defines 2 classes (max 1)" },
+	},
 ];
 
 function longBody(name: string, text: string, line: number, kind: string) {

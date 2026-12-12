@@ -17,7 +17,7 @@ class FakeHero {
 async function loadHero(reduced: boolean): Promise<FakeHero> {
 	const hero = new FakeHero();
 	vi.stubGlobal("HTMLElement", FakeHero);
-	vi.stubGlobal("HTMLCanvasElement", class {});
+	vi.stubGlobal("HTMLCanvasElement", function FakeCanvas() {});
 	vi.stubGlobal("document", { querySelector: () => hero });
 	vi.stubGlobal("window", {
 		matchMedia: (query: string) => ({ matches: reduced && query === REDUCE }),
