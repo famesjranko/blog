@@ -29,13 +29,6 @@
 		inset: 0;
 	}
 
-	.showcase:has(a:focus-visible),
-	.home-pick:has(a:focus-visible),
-	.latest-item:has(a:focus-visible) {
-		outline: 2px solid var(--color-accent);
-		outline-offset: 4px;
-	}
-
 	.showcase-title a,
 	.home-pick-title a,
 	.latest-item a {
@@ -164,6 +157,13 @@
 		align-items: baseline;
 		padding-block: 0.6rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	.showcase:has(a:focus-visible),
+	.home-pick:has(a:focus-visible),
+	.latest-item:has(a:focus-visible) {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
 	}
 
 	.latest-item time {

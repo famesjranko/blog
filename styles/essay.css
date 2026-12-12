@@ -157,10 +157,6 @@
 		margin-block: 1.75rem 2rem;
 	}
 
-	.prose.essay .worked-formulation > p:first-child {
-		margin-block: 0.5rem 0.85rem;
-	}
-
 	.prose.essay .formulation-section {
 		margin: 0 0 0.4rem;
 		color: var(--color-muted);
@@ -200,6 +196,10 @@
 
 	.prose.essay .principle-pair p {
 		margin-block: 0.35rem;
+	}
+
+	.prose.essay .worked-formulation > p:first-child {
+		margin-block: 0.5rem 0.85rem;
 	}
 
 	.prose.essay .principle-diagram {

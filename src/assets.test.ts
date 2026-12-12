@@ -4,7 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { copySiteAssets } from "./assets.js";
 
-describe("copySiteAssets", registerAssetTests);
+describe("copySiteAssets", () => {
+	registerAssetTests();
+});
 
 function registerAssetTests(): void {
 	registerMissingStylesheetTest();

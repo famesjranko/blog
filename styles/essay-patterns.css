@@ -294,10 +294,6 @@
 		padding-block: 0.75rem;
 	}
 
-	.prose.essay .test-parts p:last-child {
-		margin-bottom: 0;
-	}
-
 	.prose.essay .thought-experiment {
 		margin: 1.5rem 0 1.8rem;
 		padding-block: 0.75rem;
@@ -343,6 +339,10 @@
 
 	.prose.essay .approach-list p {
 		margin: 0;
+	}
+
+	.prose.essay .test-parts p:last-child {
+		margin-bottom: 0;
 	}
 
 	.prose.essay .test-parts > div + div {

@@ -41,7 +41,9 @@ async function generate(essays: Essay[], notes: Essay[]): Promise<string> {
 	return dir;
 }
 
-describe("generateSite notes", registerNoteRouteTests);
+describe("generateSite notes", () => {
+	registerNoteRouteTests();
+});
 
 function registerNoteRouteTests(): void {
 	registerNotePageTest();
