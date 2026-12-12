@@ -60,11 +60,8 @@
 			transform 160ms ease;
 	}
 
-	.theme-toggle:focus-visible,
-	.menu-toggle:focus-visible,
-	.menu-toggle:has(+ #mobile-nav:popover-open) {
-		border-color: var(--color-muted);
-		background: var(--color-wash-1);
+	.menu-toggle {
+		display: none;
 	}
 
 	@media (hover: hover) {
@@ -88,8 +85,11 @@
 		height: 1.25rem;
 	}
 
-	.menu-toggle {
-		display: none;
+	.theme-toggle:focus-visible,
+	.menu-toggle:focus-visible,
+	.menu-toggle:has(+ #mobile-nav:popover-open) {
+		border-color: var(--color-muted);
+		background: var(--color-wash-1);
 	}
 
 	/*

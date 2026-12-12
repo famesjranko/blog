@@ -21,7 +21,9 @@ function sampleEssay(): Essay {
 	};
 }
 
-describe("essayPage", registerEssayTests);
+describe("essayPage", () => {
+	registerEssayTests();
+});
 
 function registerEssayTests(): void {
 	registerContentColumnTest();
